@@ -35,5 +35,10 @@ recent_transactions = load_json_file('transactions.json')
 # Load purchase orders
 purchase_orders = load_json_file('purchase_orders.json')
 
+# Submitted restocking orders. Starts empty and lives only in memory (resets on
+# restart). Always mutate in place (append/clear); main.py imports this list by
+# name, so reassigning it here or there would silently detach the two references.
+restocking_orders = []
+
 # All data is now loaded from JSON files in the data/ directory
 # This allows for easier maintenance and updates of the sample data

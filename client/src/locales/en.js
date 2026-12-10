@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -112,6 +113,13 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: 'Submitted Orders',
+    leadTime: 'Lead Time',
+    expectedDelivery: 'Expected Delivery',
+    orderDate: 'Order Date',
+    days: '{count} days',
+    noSubmittedOrders: 'No restocking orders have been submitted yet',
+    submittedStatus: 'Submitted',
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -127,6 +135,37 @@ export default {
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
     }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    subtitle: 'Plan a restocking order within your budget, prioritized by forecasted demand growth',
+    budget: 'Budget',
+    recommendations: 'Recommended Items',
+    table: {
+      select: 'Select',
+      quantity: 'Quantity',
+      sku: 'SKU',
+      item: 'Item',
+      trend: 'Trend',
+      supplier: 'Supplier',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time (days)'
+    },
+    selectedTotal: 'Selected Total',
+    budgetLabel: 'Budget',
+    remaining: 'Remaining',
+    overBudget: 'Over budget',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    success: 'Order {orderNumber} submitted. Lead time: {days} days.',
+    viewOrders: 'View orders',
+    empty: 'This budget is too low to buy any recommended items. Increase the budget to see recommendations.',
+    orderLeadTime: 'Order Lead Time',
+    errorPrefix: 'Could not place order: ',
+    loadError: 'Failed to load demand forecasts: '
   },
 
   // Finance/Spending
