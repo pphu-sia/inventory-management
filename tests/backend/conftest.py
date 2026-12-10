@@ -12,7 +12,7 @@ server_path = Path(__file__).parent.parent.parent / "server"
 sys.path.insert(0, str(server_path))
 
 from main import app
-from mock_data import restocking_orders
+from mock_data import restocking_orders, tasks, purchase_orders
 
 
 @pytest.fixture(autouse=True)
@@ -21,6 +21,19 @@ def reset_restocking_orders():
     restocking_orders.clear()
     yield
     restocking_orders.clear()
+
+
+@pytest.fixture(autouse=True)
+def reset_tasks_and_purchase_orders():
+    """Restore in-memory tasks and purchase orders around each test.
+
+    purchase_orders is loaded from JSON, so snapshot and restore it rather than clearing.
+    """
+    original_pos = list(purchase_orders)
+    tasks.clear()
+    yield
+    tasks.clear()
+    purchase_orders[:] = original_pos
 
 
 @pytest.fixture

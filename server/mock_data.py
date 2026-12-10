@@ -40,5 +40,8 @@ purchase_orders = load_json_file('purchase_orders.json')
 # name, so reassigning it here or there would silently detach the two references.
 restocking_orders = []
 
+# User-created tasks. In-memory only, same in-place mutation rule as restocking_orders.
+tasks = []
+
 # All data is now loaded from JSON files in the data/ directory
 # This allows for easier maintenance and updates of the sample data
